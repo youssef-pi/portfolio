@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Portfolio Youssef Mansouri</title>
+<style>
+/* Mise en page : barre flottante dégradée, bandeau d'accueil coloré, une page par rubrique. Palette vive : violet, rose, orange. */
+:root{--bg1:#ddd6fe;--bg2:#fbcfe8;--bg3:#fed7aa;--bg:#f5d0fe;--surface:rgba(255,255,255,.9);--text:#2e1065;--muted:#6b4e8f;--accent:#7c3aed;--accent2:#db2777;--accent3:#f97316;--accent-ink:#6d28d9;--accent-soft:#ede4ff;--chip:#f3e8ff;--chip-border:#e0c8ff;--border:rgba(124,58,237,.22);--on-accent:#ffffff;--shadow:rgba(124,58,237,.34);--shadow-soft:rgba(76,29,149,.14);--grad:linear-gradient(135deg,#6d28d9 0%,#db2777 62%,#f97316 100%);--ease:cubic-bezier(.45,.05,.25,1);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#1b1035;--bg2:#2d0f45;--bg3:#3f1730;--bg:#2d0f45;--surface:rgba(38,24,68,.92);--text:#f5ebff;--muted:#cdb8e6;--accent:#a78bfa;--accent2:#f472b6;--accent3:#fb923c;--accent-ink:#d8b4fe;--accent-soft:#3b2467;--chip:#3b2467;--chip-border:#5b3a95;--border:rgba(196,161,255,.28);--on-accent:#1b1035;--shadow:rgba(0,0,0,.5);--shadow-soft:rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#1b1035;--bg2:#2d0f45;--bg3:#3f1730;--bg:#2d0f45;--surface:rgba(38,24,68,.92);--text:#f5ebff;--muted:#cdb8e6;--accent:#a78bfa;--accent2:#f472b6;--accent3:#fb923c;--accent-ink:#d8b4fe;--accent-soft:#3b2467;--chip:#3b2467;--chip-border:#5b3a95;--border:rgba(196,161,255,.28);--on-accent:#1b1035;--shadow:rgba(0,0,0,.5);--shadow-soft:rgba(0,0,0,.35);color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:linear-gradient(150deg,var(--bg1) 0%,var(--bg2) 55%,var(--bg3) 100%) fixed var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+img{max-width:100%}
+a{color:var(--accent-ink)}
+nav{position:fixed;top:calc(env(safe-area-inset-top,0px) + 14px);left:50%;transform:translateX(-50%);width:min(940px,calc(100% - 24px));z-index:30;background:var(--grad);border-radius:999px;box-shadow:0 12px 32px var(--shadow)}
+nav .in{padding:12px 28px;display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap}
+nav b{margin-right:auto;letter-spacing:.14em;color:#fff}
+nav a{color:rgba(255,255,255,.86);text-decoration:none;font-size:.95rem;transition:color .3s ease}
+nav a:hover{color:#fff}
+nav a.on{color:#fff;font-weight:700;border-bottom:2px solid #fff}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:linear-gradient(90deg,#7c3aed,#db2777,#f97316);z-index:40;transform:scaleX(0);transform-origin:left;will-change:transform}
+main{max-width:960px;margin:auto;padding-top:110px;padding-bottom:40px}
+.page{display:none}
+.page.on{display:block;animation:pagein .9s var(--ease) both}
+@keyframes pagein{from{opacity:0}to{opacity:1}}
+.view{scroll-margin-top:100px}
+.view+.view{margin-top:56px;padding-top:40px;border-top:2px solid var(--border)}
+h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.1;margin:14px 0 8px}
+h2{margin:0 0 12px;font-size:clamp(1.5rem,4.5vw,2.1rem);line-height:1.2}
+h3{margin:18px 0 6px;font-size:1.05rem}
+p{margin:0 0 12px}
+ul{padding-left:20px;margin:8px 0}li{margin:4px 0}
+.tag{display:inline-block;background:var(--accent-soft);color:var(--accent-ink);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:700}
+.sub{color:var(--muted);font-size:1.1rem;margin:0 0 20px}
+.lead{color:var(--muted);margin:0 0 22px;max-width:70ch}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-block;padding:10px 18px;border-radius:10px;text-decoration:none;border:2px solid var(--accent);color:var(--accent-ink);background:transparent;box-shadow:0 4px 12px var(--shadow-soft);font:inherit;font-weight:700;cursor:pointer;transition:transform .9s var(--ease),box-shadow .9s var(--ease)}
+.btn.p{background:var(--grad) border-box;border-color:transparent;color:#fff}
+.btn:hover{transform:translate3d(0,-4px,0);box-shadow:0 10px 22px var(--shadow);transition-delay:.12s}
+.btn:focus-visible,.sw:focus-visible,nav a:focus-visible{outline:3px solid var(--accent3);outline-offset:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
+.chips span{background:var(--chip);border:1px solid var(--chip-border);color:var(--text);padding:4px 12px;border-radius:99px;font-size:.85rem;font-weight:600}
+.box,.org,.card{position:relative;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)) top/100% 5px no-repeat,var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px 24px 24px;margin-bottom:24px;box-shadow:0 6px 20px var(--shadow-soft);transition:transform 1.1s var(--ease);will-change:transform;min-width:0}
+.box::after,.org::after,.card::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 22px 46px var(--shadow);opacity:0;transition:opacity 1.1s var(--ease);pointer-events:none}
+.box:hover,.org:hover,.card:hover{transform:translate3d(0,-8px,0);transition-delay:.15s}
+.box:hover::after,.org:hover::after,.card:hover::after{opacity:1;transition-delay:.15s}
+.box h2,.org h2{margin:0 0 10px}
+.org{display:flex;gap:28px;align-items:flex-start}
+.org>div{min-width:0}
+.logo{width:220px;flex:none;border:2px solid var(--border);border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 4px 14px var(--shadow-soft);transition:transform 1.2s var(--ease);will-change:transform}
+.org:hover .logo{transform:scale(1.06) rotate(-1deg);transition-delay:.15s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.grid .card{margin-bottom:0}
+.card h3{margin:0 0 6px;font-size:1.1rem}
+.code{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.06em;color:#fff;background:var(--grad);padding:2px 10px;border-radius:6px;margin-bottom:8px}
+.eyebrow{display:block;font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.big{font-size:clamp(1.9rem,6vw,2.9rem);line-height:1.1;margin:0 0 14px;color:var(--accent-ink)}
+@supports ((-webkit-background-clip:text) or (background-clip:text)){.big{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}}
+.tl{list-style:none;padding:0;margin:0;border-left:3px solid var(--border)}
+.tl li{position:relative;padding:0 0 22px 24px;margin:0}
+.tl li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--grad);box-shadow:0 0 0 4px var(--accent-soft)}
+.tl b{display:block}.tl small{color:var(--muted)}
+.anchors{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.anchors a{text-decoration:none;color:var(--accent-ink);border:1px solid var(--chip-border);background:var(--chip);padding:5px 14px;border-radius:99px;font-size:.9rem;font-weight:600;transition:box-shadow .9s var(--ease)}
+.anchors a:hover{box-shadow:0 6px 16px var(--shadow)}
+.hero{background:var(--grad);color:#fff;border-radius:24px;padding:36px 32px;box-shadow:0 18px 44px var(--shadow)}
+.hero .sub,.hero .note{color:rgba(255,255,255,.9)}
+.hero .tag{background:rgba(255,255,255,.22);color:#fff}
+.hero .btn{border-color:#fff;color:#fff;box-shadow:none}
+.hero .btn.p{background:#fff;color:#6d28d9;border-color:#fff}
+.hero .anchors a{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.5);color:#fff}
+.hero a{color:#fff}
+#dlmsg{color:var(--muted);font-size:.9rem;margin-top:10px;min-height:1.4em}
+.scroll{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+thead th{background:var(--accent-soft);color:var(--text);font-size:.8rem}
+.leg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px 24px;margin:0;padding:0;list-style:none}
+.leg li{margin:0}.leg b{color:var(--accent-ink)}
+.news{list-style:none;padding:0;margin:0;display:grid;gap:16px}
+.news li{margin:0;display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3)) top/100% 5px no-repeat,var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 20px 20px;box-shadow:0 6px 20px var(--shadow-soft)}
+.news figure{margin:0}
+.news img{display:block;width:100%;height:auto;border-radius:12px}
+.news figcaption{font-size:.72rem;color:var(--muted);margin-top:4px;text-align:center}
+.news time{font-size:.8rem;font-weight:800;color:var(--accent2);letter-spacing:.05em}
+.news h3{margin:2px 0 6px;font-size:1.05rem}
+.news p{margin:0 0 6px}
+.news a{font-size:.9rem;font-weight:600}
+.sw{position:relative;width:54px;height:28px;border-radius:99px;border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.25);cursor:pointer;padding:0;flex:none}
+.sw .knob{position:absolute;top:2px;left:2px;width:22px;height:22px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:13px;line-height:1;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .8s var(--ease);will-change:transform}
+.sw .knob::before{content:"\2600\FE0E";color:#db2777}
+.sw[aria-checked="true"] .knob{transform:translate3d(26px,0,0)}
+.sw[aria-checked="true"] .knob::before{content:"\263E\FE0E";color:#6d28d9}
+html.tt *,html.tt *::after{transition:background-color .9s ease,color .9s ease,border-color .9s ease,box-shadow .9s ease!important}
+.hero>*{animation:rise 1.3s var(--ease) both}
+.hero>*:nth-child(2){animation-delay:.18s}.hero>*:nth-child(3){animation-delay:.36s}.hero>*:nth-child(4){animation-delay:.54s}.hero>*:nth-child(5){animation-delay:.72s}.hero>*:nth-child(6){animation-delay:.9s}
+@keyframes rise{from{opacity:0;transform:translate3d(0,20px,0)}to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translate3d(0,44px,0);transition:opacity 1.4s var(--ease),transform 1.4s var(--ease)}
+.rv.in{opacity:1;transform:translate3d(0,0,0)}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:32px 0}
+.note{color:var(--muted);font-size:.85rem}
+@media (max-width:640px){
+nav{border-radius:26px}nav .in{padding:12px 18px;gap:8px 16px}nav b{width:100%;margin-right:0}main{padding-top:150px}
+.org{flex-direction:column}.logo{width:180px;max-width:100%}
+.hero{padding:26px 20px}
+.news li{grid-template-columns:1fr}.news figure{max-width:240px}
+.box,.org,.card{padding:26px 18px 18px}
+}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Navigation principale"><div class="in">
+<b>PORTFOLIO</b>
+<a href="#accueil" data-p="accueil">Accueil</a>
+<a href="#projets" data-p="projets">Projets</a>
+<a href="#e5" data-p="e5">E5</a>
+<a href="#veille" data-p="veille">Veille</a>
+<button id="theme" class="sw" type="button" role="switch" aria-checked="false" aria-label="Passer en mode sombre"><span class="knob"></span></button>
+</div></nav>
+<div id="bar"></div>
+<main>
+
+<!-- ===================== ACCUEIL ===================== -->
+<div class="page" id="p-accueil">
+
+<div class="view" id="presentation">
+<section class="hero">
+<span class="tag">BTS SIO · option SISR · 2e année</span>
+<h1>Youssef Mansouri</h1>
+<p class="sub">Étudiant en BTS SIO option SISR, passionné par la cybersécurité, les systèmes et les réseaux.</p>
+<p>Je suis en 2e année de BTS SIO option SISR à INGETIS Paris. J’aime configurer, maintenir et sécuriser des infrastructures informatiques. J’ai fait deux stages à l’AMMPS à Rabat, où j’ai configuré GLPI, déployé Nextcloud et Alfresco et supervisé les journaux avec Grafana et Loki. Ce portfolio rassemble mon parcours, mes réalisations et ma veille technologique.</p>
+<div class="btns">
+<a class="btn p" href="assets/CV_Youssef_Mansouri.pdf" data-dl="CV_Youssef_Mansouri.pdf">Télécharger mon CV</a>
+<a class="btn" href="#projets">Mes projets</a>
+<a class="btn" href="https://github.com/youssef-pi" target="_blank" rel="noopener">Mon GitHub</a>
+<a class="btn" href="https://linkedin.com/in/youssef-mansouri-a8189a265" target="_blank" rel="noopener">Mon LinkedIn</a>
+</div>
+<p class="note" style="margin-top:14px">ymansouri.pro@gmail.com · Évry-Courcouronnes</p>
+<div class="anchors" aria-label="Aller à une partie de l'accueil">
+<a href="#parcours">Parcours</a><a href="#formation">École et formation</a><a href="#stages">Stages</a><a href="#competences">Compétences</a><a href="#cv">CV</a>
+</div>
+</section>
+</div>
+
+<div class="view" id="parcours">
+<h2>Mon parcours</h2>
+<section class="box">
+<ul class="tl">
+<li><b>2023 – 2024 · Baccalauréat Sciences Physiques</b><small>Lycée Al Amana, Salé (Maroc)</small></li>
+<li><b>2024 – 2025 · Mention Complémentaire Services Numériques aux Organisations</b><small>Lycée La Salle Saint Nicolas, Issy-les-Moulineaux</small></li>
+<li><b>2025 – 2026 · 1re année de BTS SIO SISR</b><small>INGETIS Paris</small><br>Premiers laboratoires : Active Directory, réseau Cisco Packet Tracer, laboratoire de cybersécurité, sécurisation SSH, GLPI sous Linux.</li>
+<li><b>Juin – juillet 2026 · Stage 1</b><small>AMMPS, Rabat</small><br>Support informatique et systèmes : déploiement de GLPI, collecteur de courriels OAuth 2.0, gestion du parc.</li>
+<li><b>Depuis septembre 2026 · 2e année de BTS SIO SISR</b><small>INGETIS Paris</small><br>Approfondissement systèmes, réseaux et cybersécurité, préparation des épreuves E4 et E5.</li>
+<li><b>Novembre – décembre 2026 · Stage 2</b><small>AMMPS, Rabat</small><br>Déploiement de Nextcloud et d’Alfresco, supervision avec Grafana et Loki, documentation.</li>
+<li><b>Ensuite</b><small>Projet d’études</small><br>Poursuivre en licence puis en master, avec une spécialisation en cybersécurité.</li>
+</ul>
+</section>
+</div>
+
+<div class="view" id="formation">
+<h2>École et formation</h2>
+<section class="org">
+<img class="logo" alt="Logo INGETIS" src="assets/logo-ingetis.jpg" width="520" height="203">
+<div>
+<h3 style="margin-top:0">INGETIS</h3>
+<p>INGETIS est une école d’ingénierie informatique située à Paris, dans le 5e arrondissement (quartier Odéon). Elle propose un parcours complet du BTS au Mastère, avec des spécialisations en cybersécurité, développement et data/IA.</p>
+<ul>
+<li>École reconnue par l’État, certifiée Qualiopi, CFA et membre du Campus Cyber</li>
+<li>Diplômes nationaux (BTS) et titres RNCP de niveau 7 (bac+5)</li>
+<li>Classes à taille humaine, avec un bon suivi individuel</li>
+<li>Formations : BTS SIO (SISR et SLAM), BTS CIEL, Bachelor informatique, Mastère cybersécurité et réseaux</li>
+</ul>
+</div>
+</section>
+<section class="box">
+<h2>Le BTS SIO option SISR</h2>
+<p>Le BTS SIO (Services Informatiques aux Organisations) est un diplôme national de niveau bac+2 qui se prépare en deux ans. Il compte deux options : <b>SISR</b> (Solutions d’Infrastructure, Systèmes et Réseaux) et <b>SLAM</b> (Solutions Logicielles et Applications Métiers). Je suis en option SISR.</p>
+<h3>Ce que j’apprends en SISR</h3>
+<ul>
+<li>Installer et configurer des serveurs et des services (Active Directory, DNS, DHCP)</li>
+<li>Concevoir, configurer et dépanner des réseaux</li>
+<li>Virtualiser des environnements (VMware, VirtualBox)</li>
+<li>Sécuriser les systèmes et les réseaux</li>
+<li>Assurer le support et la maintenance du parc informatique (GLPI)</li>
+</ul>
+<p>La formation combine enseignements professionnels et enseignements généraux (anglais, mathématiques pour l’informatique, culture économique, juridique et managériale (CEJM)). Après le BTS, on peut poursuivre en bachelor, en licence professionnelle ou en école d’ingénieurs.</p>
+</section>
+</div>
+
+<div class="view" id="stages">
+<h2>Mes stages à l’AMMPS</h2>
+<section class="org">
+<img class="logo" alt="Logo AMMPS" src="assets/logo-ammps.jpg" width="480" height="270">
+<div>
+<h3 style="margin-top:0">AMMPS, Rabat</h3>
+<p>L’Agence Marocaine du Médicament et des Produits de Santé (AMMPS) est un établissement public marocain basé à Rabat, placé sous la tutelle du Ministère de la Santé et de la Protection sociale. Créée par la loi n°10.22, elle a repris les missions de l’ancienne Direction du Médicament et de la Pharmacie.</p>
+<h3>Son rôle</h3>
+<ul>
+<li>Garantir la disponibilité, l’accessibilité, la qualité, la sécurité et l’efficacité des médicaments et des produits de santé</li>
+<li>Réguler et surveiller le secteur pharmaceutique</li>
+<li>Renforcer la vigilance sanitaire et analyser les risques de santé</li>
+<li>Délivrer les documents administratifs liés aux médicaments et aux produits de santé</li>
+</ul>
+</div>
+</section>
+<div class="grid">
+<section class="card">
+<span class="code">STAGE 1</span>
+<h3>Support informatique et systèmes</h3>
+<p class="note">Juin – juillet 2026</p>
+<ul>
+<li>Déploiement de GLPI 10 sur Windows Server 2022, intégré à l’Active Directory, avec agents sur Windows 11 et Ubuntu et notifications par courriel</li>
+<li>Collecteur de courriels GLPI en IMAP avec OAuth 2.0 Microsoft 365 : tickets créés automatiquement, catégories et techniciens assignés</li>
+<li>Support utilisateur : ordinateurs, écrans, périphériques, dépannage de premier niveau</li>
+<li>Installation de postes de travail, d’espaces de travail et d’imprimantes</li>
+</ul>
+</section>
+<section class="card">
+<span class="code">STAGE 2</span>
+<h3>Technicien systèmes et réseaux</h3>
+<p class="note">Novembre – décembre 2026</p>
+<ul>
+<li><b>Nextcloud Files</b> : installation du serveur web, de PHP, de MariaDB et de Redis, puis configuration de l’interface et des dossiers d’équipe. Test de dépôt d’un fichier de 5 Go, pour répondre au besoin de l’agence.</li>
+<li><b>Supervision et sécurité</b> : suivi des journaux avec Grafana et Loki, journal d’audit, antivirus ClamAV, politique de mots de passe, test de brute-force.</li>
+<li><b>Alfresco (GED)</b> : déploiement et configuration d’Alfresco Community sur Ubuntu, sans Docker comme le veut l’agence, avec une version récente de Java.
+<ul>
+<li>Création des utilisateurs, groupes et sites par service : Direction, RH, Comptabilité</li>
+<li>Droits d’accès par rôle et tests de cloisonnement entre les équipes</li>
+<li>Premiers tests validés : dépôt de documents PDF et recherche</li>
+<li>Objectif : une GED capable de gérer un grand nombre de documents</li>
+</ul></li>
+<li>Rapport hebdomadaire en PDF et guide d’utilisation pour les employés</li>
+</ul>
+</section>
+</div>
+</div>
+
+<div class="view" id="competences">
+<h2>Mes compétences</h2>
+<div class="grid">
+<section class="card"><h3>Systèmes et virtualisation</h3><p>Installer et administrer des serveurs et des postes.</p>
+<div class="chips"><span>Windows Server</span><span>Linux (Ubuntu, Debian)</span><span>Active Directory, GPO</span><span>VMware, VirtualBox</span><span>PowerShell</span><span>Samba</span></div></section>
+<section class="card"><h3>Réseaux</h3><p>Concevoir, configurer et dépanner un réseau d’entreprise.</p>
+<div class="chips"><span>Cisco Packet Tracer</span><span>VLAN</span><span>Routage</span><span>DHCP, DNS</span><span>TCP/IP</span></div></section>
+<section class="card"><h3>Cybersécurité</h3><p>Tester et durcir un système.</p>
+<div class="chips"><span>Kali Linux</span><span>Nmap</span><span>Wireshark</span><span>Hydra, John the Ripper</span><span>OpenSSL</span><span>Sécurisation SSH</span><span>ClamAV</span></div></section>
+<section class="card"><h3>Support et outils</h3><p>Suivre les demandes, documenter, mettre un service à disposition.</p>
+<div class="chips"><span>GLPI</span><span>Nextcloud</span><span>Alfresco</span><span>Loki, Grafana</span><span>Documentation</span></div></section>
+</div>
+<div class="grid" style="margin-top:20px">
+<section class="card"><h3>Langues</h3><ul><li>Arabe : langue maternelle</li><li>Français : courant</li><li>Anglais : courant</li></ul></section>
+<section class="card"><h3>Centres d’intérêt</h3><ul><li>Basketball, équipe des Paris Panthers</li><li>Hackathon organisé par l’ISEP</li><li>Lecture sur la cybersécurité et les réseaux (Metasploit, Black Hat Python)</li></ul></section>
+</div>
+</div>
+
+<div class="view" id="cv">
+<h2>Mon CV</h2>
+<p class="lead">Mon CV est disponible au format PDF.</p>
+<div class="btns" style="margin-top:0"><a class="btn p" href="assets/CV_Youssef_Mansouri.pdf" data-dl="CV_Youssef_Mansouri.pdf">Télécharger mon CV (PDF)</a></div>
+<div id="dlmsg" role="status"></div>
+</div>
+
+</div>
+
+<!-- ===================== PROJETS ===================== -->
+<div class="page" id="p-projets">
+<div class="view">
+<h2>Mes projets</h2>
+<p class="lead">Les ateliers professionnels réalisés pendant ma formation, puis deux projets menés en stage. Mes laboratoires sont aussi sur <a href="https://github.com/youssef-pi" target="_blank" rel="noopener">mon GitHub</a>.</p>
+<div class="grid">
+<section class="card"><span class="code">A1</span><h3>Active Directory</h3>
+<p>Contrôleur de domaine sous Windows Server (AD DS et DNS) : création du domaine, organisation des utilisateurs en unités d’organisation, jonction d’un poste client pour valider l’authentification centralisée, et GPO pour appliquer des règles de sécurité comme les plages horaires de connexion.</p>
+<div class="chips"><span>Windows Server</span><span>AD DS</span><span>DNS</span><span>GPO</span><span>OU</span></div></section>
+<section class="card"><span class="code">A2</span><h3>GLPI</h3>
+<p>Déploiement de GLPI : laboratoire sous Linux, puis déploiement en entreprise sur Windows Server 2022 avec agents, notifications SMTP et collecteur de courriels OAuth 2.0 Microsoft 365.</p>
+<div class="chips"><span>GLPI 10</span><span>XAMPP</span><span>OAuth 2.0</span><span>Agents</span></div></section>
+<section class="card"><span class="code">A3</span><h3>CyberLab</h3>
+<p>Laboratoire virtuel isolé pour analyser un réseau et étudier la sécurité d’une machine vulnérable : scans Nmap pour repérer les ports ouverts et les services exposés, et analyse du trafic avec Wireshark pour comprendre l’effet des scans. Complété par un travail de durcissement de l’accès SSH.</p>
+<div class="chips"><span>VMware</span><span>Kali Linux</span><span>Metasploitable2</span><span>Nmap</span><span>Wireshark</span><span>SSH</span></div></section>
+<section class="card"><span class="code">A4</span><h3>Cisco Packet Tracer</h3>
+<p>Réseau multi-LAN avec switchs et routeur Cisco : serveur DHCP pour l’attribution automatique des adresses IP, serveur DNS pour la résolution de noms, serveur web, et validation de la communication entre les réseaux.</p>
+<div class="chips"><span>Packet Tracer</span><span>Switching</span><span>Routage</span><span>DHCP</span><span>DNS</span></div></section>
+<section class="card"><span class="code">STAGE 2</span><h3>Nextcloud Files</h3>
+<p>Serveur de partage pour recevoir de gros fichiers d’autres sociétés : installation du serveur web, de PHP, de MariaDB et de Redis, configuration de l’interface et des dossiers d’équipe, droits d’accès, antivirus et suivi des journaux avec Grafana et Loki.</p>
+<div class="chips"><span>Nextcloud</span><span>Ubuntu</span><span>MariaDB</span><span>Redis</span><span>ClamAV</span><span>Grafana</span><span>Loki</span></div></section>
+<section class="card"><span class="code">STAGE 2</span><h3>Alfresco (GED)</h3>
+<p>Déploiement d’Alfresco Community sans Docker, avec des utilisateurs, groupes et sites par service (Direction, RH, Comptabilité), des droits par rôle et des tests de cloisonnement entre les équipes.</p>
+<div class="chips"><span>Alfresco</span><span>Ubuntu</span><span>Java</span></div></section>
+</div>
+</div>
+</div>
+
+<!-- ===================== E5 ===================== -->
+<div class="page" id="p-e5">
+<div class="view">
+<span class="eyebrow">Épreuve E5</span>
+<h2 class="big">Tableau de synthèse des réalisations professionnelles</h2>
+<p class="lead">BTS SIO option SISR, session 2027. Dans le tableau, les cases coloriées indiquent les compétences mobilisées pour chaque réalisation.</p>
+<section class="box">
+<ul class="leg">
+<li><b>Candidat</b> : Youssef Mansouri</li>
+<li><b>Centre de formation</b> : INGETIS Paris</li>
+<li><b>Option</b> : SISR</li>
+</ul>
+<div class="btns">
+<a class="btn p" href="assets/Tableau_synthese_E5_Youssef_Mansouri.xlsx" data-dl="Tableau_synthese_E5_Youssef_Mansouri.xlsx">Télécharger le tableau (Excel)</a>
+<a class="btn" href="assets/Tableau_synthese_E5_Youssef_Mansouri.pdf" data-dl="Tableau_synthese_E5_Youssef_Mansouri.pdf">Télécharger le tableau (PDF)</a>
+</div>
+<div class="note" id="dlmsg2" role="status" style="margin-top:10px;min-height:1.4em"></div>
+</section>
+</div>
+</div>
+
+<!-- ===================== VEILLE ===================== -->
+<div class="page" id="p-veille">
+<div class="view">
+<h2>Veille technologique</h2>
+<p class="lead">Thème : l’intelligence artificielle et la cybersécurité. L’IA aide les attaquants, elle aide aussi les défenseurs, et elle devient elle-même une cible.</p>
+<section class="box">
+<h2>Le sujet en bref</h2>
+<ul>
+<li><b>L’IA comme arme.</b> D’après l’ANSSI, des attaquants utilisent des modèles d’IA générative pour repérer leurs victimes, rédiger des messages d’ingénierie sociale et écrire des programmes malveillants. Les attaquants avancés gagnent en rapidité, les débutants s’en servent surtout pour apprendre.</li>
+<li><b>L’IA comme bouclier.</b> Les mêmes outils servent à chercher des failles dans du code. Lors du concours DARPA AIxCC, les équipes finalistes ont retrouvé automatiquement 77 % des failles volontairement placées dans les logiciels.</li>
+<li><b>L’IA comme cible.</b> Un modèle peut être empoisonné (données altérées), sa chaîne logicielle compromise ou ses données volées.</li>
+<li><b>Aujourd’hui.</b> Aucune IA n’a encore mené seule une cyberattaque de bout en bout : elle accélère le travail des humains, elle ne les remplace pas.</li>
+</ul>
+</section>
+
+<h3>Les 4 actualités suivies</h3>
+<ol class="news">
+<li><figure><img src="assets/news-1.jpg" alt="Illustration de l’intelligence artificielle : une main sur un clavier devant un cerveau « IA »" loading="lazy"></figure><div><time datetime="2026-02-03">3 FÉVRIER 2026</time><h3>Rapport international sur la sécurité de l’IA</h3><p>Plus de 100 experts de 30 pays concluent que les agents IA ne peuvent pas encore mener seuls une cyberattaque complète, mais qu’ils aident déjà les criminels à plusieurs étapes, par exemple pour trouver des failles et écrire du code malveillant.</p><a href="https://www.theregister.com/2026/02/03/autonomous_cyberattacks_not_real_yet/" target="_blank" rel="noopener">Source : The Register</a></div></li>
+<li><figure><img src="assets/news-2.jpg" alt="Logo de l’ANSSI sur un mur d’accueil" loading="lazy"></figure><div><time datetime="2026-02-04">4 FÉVRIER 2026</time><h3>L’ANSSI publie sa synthèse sur l’IA générative et les attaques</h3><p>Usages offensifs observés (profilage, ingénierie sociale, code malveillant), constat qu’aucun système n’a mené seul toutes les étapes d’une attaque, et risques visant les modèles eux-mêmes : empoisonnement, chaîne logicielle, exfiltration de données.</p><a href="https://cyber.gouv.fr/actualites/synthese-de-la-menace-sur-lia-generative-face-aux-attaques-informatiques/" target="_blank" rel="noopener">Source : ANSSI</a></div></li>
+<li><figure><img src="assets/news-3.jpg" alt="Plaque de la CNIL sur la façade du bâtiment" loading="lazy"></figure><div><time datetime="2026-07-20">20 JUILLET 2026</time><h3>La CNIL et le CIANum publient une note sur l’IA agentique</h3><p>Une IA agentique agit à la place de l’utilisateur, avec une mémoire persistante et l’accès à beaucoup de services. La note souligne le risque de perte de maîtrise des données personnelles et la difficulté de savoir qui est responsable.</p><a href="https://cnil.fr/fr/node/168729" target="_blank" rel="noopener">Source : CNIL</a></div></li>
+<li><figure><img src="assets/news-4.jpg" alt="Écran affichant Claude Mythos et téléphone avec le logo Anthropic" loading="lazy"></figure><div><time datetime="2026-09-11">11 SEPTEMBRE 2026</time><h3>Anthropic publie son rapport sur les détournements de ses modèles</h3><p>Troisième rapport depuis mars 2025, pour la période de décembre 2025 à août 2026 : tentatives de cyberattaques, de surveillance, de propagande et de recherches dangereuses, bloquées par l’entreprise, qui dit avoir partagé des informations avec les autorités.</p><a href="https://fr.euronews.com/2026/09/11/anthropic-dit-avoir-bloque-lusage-de-lia-pour-cyberattaques-propagande-et-armes-biologique" target="_blank" rel="noopener">Source : Euronews</a></div></li>
+</ol>
+
+<section class="box" style="margin-top:28px">
+<h2>Cadre juridique et institutions</h2>
+<div class="scroll"><table style="min-width:560px">
+<thead><tr><th>Texte ou organisme</th><th>Rôle</th><th>Lien avec l’IA et la cybersécurité</th></tr></thead>
+<tbody>
+<tr><td><b>RGPD</b></td><td>Règlement européen sur la protection des données personnelles</td><td>S’applique déjà aux systèmes d’IA qui traitent des données personnelles</td></tr>
+<tr><td><b>CNIL</b></td><td>Autorité française de protection des données</td><td>Recommandations pour développer une IA conforme au RGPD, note sur l’IA agentique</td></tr>
+<tr><td><b>ANSSI</b></td><td>Autorité nationale de cybersécurité</td><td>Synthèse sur la menace de l’IA générative, alertes du CERT-FR</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="box">
+<h2>Ce que j’en retiens pour mon métier</h2>
+<ul>
+<li>Les messages d’hameçonnage deviennent plus crédibles : la sensibilisation des utilisateurs et l’authentification à plusieurs facteurs restent essentielles.</li>
+<li>Un administrateur doit savoir quelles données partent vers des outils d’IA, et poser des règles d’usage.</li>
+<li>La traçabilité reste la base de la défense : c’est ce que j’ai mis en place avec les journaux d’audit et la supervision pendant mon stage.</li>
+</ul>
+</section>
+
+<section class="box">
+<h2>Mes sources de veille</h2>
+<ul>
+<li><a href="https://cyber.gouv.fr/" target="_blank" rel="noopener">ANSSI</a> et <a href="https://www.cert.ssi.gouv.fr/" target="_blank" rel="noopener">CERT-FR</a> pour les menaces et les alertes</li>
+<li><a href="https://www.cnil.fr/fr/intelligence-artificielle" target="_blank" rel="noopener">CNIL, rubrique intelligence artificielle</a> pour le droit des données</li>
+<li>Presse spécialisée : The Register, Euronews</li>
+</ul>
+<p class="note">Dossier d’origine : <a href="https://www.cert.ssi.gouv.fr/uploads/CERTFR-2026-CTI-001.pdf" target="_blank" rel="noopener">CERTFR-2026-CTI-001 (PDF)</a></p>
+</section>
+</div>
+</div>
+
+</main>
+<footer>© 2026 Youssef Mansouri · BTS SIO SISR · INGETIS Paris</footer>
+
+<script>window.EMBED={"Tableau_synthese_E5_Youssef_Mansouri.xlsx":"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"};</script>
+<script>
+(function(){
+var root=document.documentElement,btn=document.getElementById("theme");
+function apply(t){root.setAttribute("data-theme",t);btn.setAttribute("aria-checked",t==="dark"?"true":"false");btn.setAttribute("aria-label",t==="dark"?"Passer en mode clair":"Passer en mode sombre");}
+var saved=null;try{saved=localStorage.getItem("pf-theme");}catch(e){}
+apply(saved==="dark"?"dark":"light");
+btn.addEventListener("click",function(){
+  var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+  root.classList.add("tt");apply(next);
+  setTimeout(function(){root.classList.remove("tt");},1000);
+  try{localStorage.setItem("pf-theme",next);}catch(e){}
+});
+})();
+
+(function(){
+var P=["accueil","projets","e5","veille"];
+var SUB=["presentation","parcours","formation","stages","competences","cv"];
+function show(){
+  var h=location.hash.slice(1)||"accueil";
+  var page=P.indexOf(h)>=0?h:"accueil";
+  P.forEach(function(p){
+    document.getElementById("p-"+p).classList.toggle("on",p===page);
+    var a=document.querySelector('nav a[data-p="'+p+'"]');
+    if(a)a.classList.toggle("on",p===page);
+  });
+  var e=SUB.indexOf(h)>=0&&document.getElementById(h);
+  if(e)e.scrollIntoView({behavior:"smooth"});else window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",show);show();
+
+var bar=document.getElementById("bar");
+function pb(){var d=document.documentElement,h=d.scrollHeight-d.clientHeight;bar.style.transform="scaleX("+(h>0?d.scrollTop/h:0)+")";}
+window.addEventListener("scroll",pb,{passive:true});pb();
+
+if("IntersectionObserver" in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(function(){t.classList.remove("rv","in");},1900);}});},{threshold:0,rootMargin:"0px 0px -6% 0px"});
+  document.querySelectorAll(".org,.box,.card,.cv,.news li,.view>h2").forEach(function(el){el.classList.add("rv");io.observe(el);});
+}
+
+document.addEventListener("click",function(ev){
+  var a=ev.target.closest&&ev.target.closest("a[data-dl]");
+  if(!a||!window.claude||!window.claude.use)return;
+  ev.preventDefault();
+  var msg=document.getElementById("dlmsg"),msg2=document.getElementById("dlmsg2");
+  function say(t){if(msg)msg.textContent=t;if(msg2)msg2.textContent=t;}
+  window.claude.use("downloads").then(function(d){
+    if(!d){say("Le téléchargement n’est pas disponible dans cet affichage.");return null;}
+    var name=a.getAttribute("data-dl"),emb=window.EMBED&&window.EMBED[name];
+    var get=emb?Promise.resolve(Uint8Array.from(atob(emb),function(c){return c.charCodeAt(0);})):fetch(a.getAttribute("href")).then(function(r){return r.blob();});
+    return get.then(function(b){return d.save({filename:name,data:b});}).then(function(){say("Fichier téléchargé.");});
+  }).catch(function(e){say(e&&e.code==="declined"?"Téléchargement annulé.":"Impossible de télécharger le fichier pour le moment.");});
+});
+})();
+</script>
+</body>
+</html>
